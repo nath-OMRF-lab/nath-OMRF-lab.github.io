@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lupus genetics in Hispanic/Latino populations · Code · Nath Lab</title>
+  <meta name="description" content="Study design and analysis code for the Nath Lab's genome-wide association and local-ancestry study of systemic lupus erythematosus in Hispanic/Latino populations.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Nath Lab home">
+      <svg viewBox="20 20 360 300" aria-hidden="true"><g fill="#7b3fbf"><path d="M196 150C180 95 120 30 62 34C22 37 14 82 34 118C56 156 120 170 196 162Z"/><path d="M196 170C140 172 84 196 80 240C77 282 120 300 150 278C176 258 192 214 196 178Z"/></g><g fill="#4b1e78" transform="matrix(-1 0 0 1 400 0)"><path d="M196 150C180 95 120 30 62 34C22 37 14 82 34 118C56 156 120 170 196 162Z"/><path d="M196 170C140 172 84 196 80 240C77 282 120 300 150 278C176 258 192 214 196 178Z"/></g><rect x="195" y="112" width="10" height="150" rx="5" fill="#12a4a0"/></svg>
+      <span class="brand-name">Nath Lab<span class="brand-sub">Lupus Genetics &amp; Genomics · OMRF</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="loci.html">Loci</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero proj-hero">
+    <div class="wrap proj-hero-grid">
+      <div>
+        <span class="eyebrow">Project · Open code</span>
+        <h1>Lupus genetics in <em>Hispanic/Latino</em> populations</h1>
+        <p>A genome-wide association study of systemic lupus erythematosus in five Hispanic/Latino cohorts, combined with European and East Asian data, fine-mapped across ancestries and read through the local ancestry of admixed genomes. Every analysis step is available as documented, reusable code.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/nath-OMRF-lab/SLE-Hispanic-GWAS" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            View the code on GitHub
+          </a>
+          <a class="btn btn-ghost" href="#cite">Cite &amp; code availability</a>
+        </div>
+        <p class="proj-status"><span class="dot"></span> Manuscript submitted · code released under the MIT licence</p>
+      </div>
+      <svg class="proj-helix" viewBox="0 0 220 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="projHx" gradientUnits="userSpaceOnUse" x1="40" x2="180" y1="0" y2="0"><stop offset="0" stop-color="#b794e6"/><stop offset="1" stop-color="#6fd8d2"/></linearGradient>
+        </defs>
+        <g id="projHelix"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>5</b><span>Hispanic/Latino cohorts</span></div>
+      <div class="stat"><b>8,484</b><span>individuals genotyped (2,968 cases)</span></div>
+      <div class="stat"><b>9</b><span>cohorts across 3 ancestries in the joint analysis</span></div>
+      <div class="stat"><b>10</b><span>analysis steps, each with its own code</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split proj-why">
+      <div>
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Why this study</span>
+          <h2>Admixed genomes carry information that single-ancestry studies miss</h2>
+          <p>Lupus is more common and more severe in Hispanic/Latino people, yet most of its genetics was learned in Europeans and East Asians. Hispanic/Latino genomes are mosaics of Indigenous American, European and African segments. That mixture lets us ask a question other designs cannot: does the ancestral origin of a chromosome segment change lupus risk?</p>
+        </div>
+      </div>
+      <ul class="check">
+        <li><b>Discovery</b>: genome-wide association in each Hispanic/Latino cohort, then meta-analysis with fixed-effect (METAL) and ancestry-aware (MR-MEGA) models</li>
+        <li><b>Cross-ancestry pooling</b>: joint analysis with European and East Asian summary statistics</li>
+        <li><b>From loci to genes</b>: multi-ancestry fine-mapping, eQTL colocalisation and single-cell enhancer–gene links</li>
+        <li><b>Ancestry</b>: global and local ancestry, and ancestry-aware association at each risk locus</li>
+        <li><b>Prediction &amp; heritability</b>: multi-ancestry polygenic scores tested in a held-out cohort; SNP heritability by ancestry</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cohorts</span>
+        <h2>Who is in the study</h2>
+        <p>Five case-control cohorts of Hispanic/Latino ancestry with individual-level genotypes, and four published summary-statistics datasets for the cross-ancestry analyses.</p>
+      </div>
+      <div class="cohort-grid">
+        <div class="cohort-col">
+          <h3><span class="pill amr">Hispanic/Latino</span> genotyped here</h3>
+          <div class="cohort"><b>LAMR</b><span>Latin American multi-site cohort</span></div>
+          <div class="cohort"><b>MEX1</b><span>Mexico</span></div>
+          <div class="cohort"><b>MEX2</b><span>Mexico</span></div>
+          <div class="cohort"><b>CLM</b><span>Colombia</span></div>
+          <div class="cohort"><b>YUC</b><span>Yucatan Peninsula, Mexico</span></div>
+          <p class="muted small">Participants from Mexico (including the Yucatan Peninsula), Colombia, Argentina, Chile, Peru and the United States.</p>
+        </div>
+        <div class="cohort-col">
+          <h3><span class="pill ext">External</span> summary statistics</h3>
+          <div class="cohort"><b>Bentham et al. 2015</b><span>European</span></div>
+          <div class="cohort"><b>Julià et al. 2018</b><span>European (Spain)</span></div>
+          <div class="cohort"><b>Sakaue et al. 2021</b><span>European (UK Biobank + FinnGen)</span></div>
+          <div class="cohort"><b>Wang et al. 2021</b><span>East Asian</span></div>
+          <p class="muted small">Used as published; see the article for sources and accession details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Analysis workflow</span>
+        <h2>Ten steps, ten folders</h2>
+        <p>The repository follows the order of the analysis. Select a step to see what it does, the tools it uses and where it appears in the article; each links straight to its code.</p>
+      </div>
+      <div class="phase-bar" aria-hidden="true">
+        <span style="--c:#6229a0">Data &amp; association</span><span style="--c:#7b3fbf">Loci</span><span style="--c:#12a4a0">Function</span><span style="--c:#0b6e6b">Ancestry</span><span style="--c:#4b1e78">Prediction</span>
+      </div>
+      <div class="wf">
+        <ol class="wf-list" id="wfList"></ol>
+        <article class="wf-panel card" id="wfPanel" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Reproduce</span>
+        <h2>Using the code</h2>
+        <p>The repository holds code only: no genotypes, summary statistics, sample lists or results. Each folder's README lists the inputs it expects, the software versions, the exact command and the parameters used in the article.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card how">
+          <span class="how-n">1</span>
+          <h3>Get the code</h3>
+          <pre><code>git clone https://github.com/nath-OMRF-lab/SLE-Hispanic-GWAS.git</code></pre>
+        </div>
+        <div class="card how">
+          <span class="how-n">2</span>
+          <h3>Point it at your data</h3>
+          <p>Copy each <code>*.example.yaml</code> config without <code>.example</code> and set your paths. Article parameters are already filled in and commented.</p>
+        </div>
+        <div class="card how">
+          <span class="how-n">3</span>
+          <h3>Run a step</h3>
+          <p>Most steps are Snakemake pipelines built for a SLURM cluster (Linux). Genome build GRCh37 throughout, unless a README says otherwise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cite</span>
+        <h2>Citation and code availability</h2>
+        <p>The article is under review; the full citation and DOI will be added here on publication.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card cite-card">
+          <h3>Code availability statement</h3>
+          <p id="cavail">The analysis code is available at GitHub (https://github.com/nath-OMRF-lab/SLE-Hispanic-GWAS), organized by analysis step, with the parameters used in this study; a description of the project is at https://nath-omrf-lab.github.io/sle-hispanic-gwas.html.</p>
+          <button class="btn btn-outline btn-sm copy" data-copy="cavail">Copy text</button>
+        </div>
+        <div class="card cite-card">
+          <h3>Article</h3>
+          <p>Alsamman A, Ramírez-Bello J, Anaya J-M, …, Alarcón-Riquelme ME, Nath SK. Manuscript submitted (2026).</p>
+          <p class="muted small" style="margin-top:10px">Questions about the code: open an issue on GitHub or <a href="contact.html">contact the lab</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    const REPO = "https://github.com/nath-OMRF-lab/SLE-Hispanic-GWAS/tree/main/";
+    const S = [
+      { f: "01_genotype_qc_and_gwas", t: "Genotype QC & per-cohort GWAS", ph: 0,
+        d: "Cross-cohort duplicate removal, variant and sample quality control, principal components and logistic association in each of the five Hispanic/Latino cohorts; YUC summary statistics moved to GRCh37.",
+        tools: ["PLINK 1.9 / 2.0", "KING kinship", "Snakemake"], art: "Methods: genotyping and QC; Table 1" },
+      { f: "02_summary_statistics_imputation_fizi", t: "Summary-statistics imputation", ph: 0,
+        d: "Lead variants missing from external cohorts imputed from their summary statistics with FIZI, then the meta-analyses recomputed with the imputed values.",
+        tools: ["FIZI 0.7.1", "1000 Genomes"], art: "Supplemental Methods: imputation sensitivity" },
+      { f: "03_meta_analysis", t: "Meta-analysis", ph: 0,
+        d: "Allele harmonisation to 1000 Genomes, then fixed-effect (METAL) and ancestry-aware meta-regression (MR-MEGA) for the five Hispanic/Latino cohorts and for all nine cohorts; leave-one-out runs.",
+        tools: ["METAL", "MR-MEGA", "Snakemake"], art: "Methods: meta-analyses; Figure 2" },
+      { f: "04_locus_definition_and_novelty", t: "Locus definition & novelty", ph: 1,
+        d: "Genome-wide significant variants clumped and merged into loci with Hispanic/Latino LD; novel loci checked against earlier SLE reports.",
+        tools: ["PLINK clumping", "GWAS Catalog API"], art: "Methods: locus definition and novelty" },
+      { f: "05_fine_mapping", t: "Multi-ancestry fine-mapping", ph: 1,
+        d: "Credible sets of candidate causal variants from Hispanic/Latino, European and East Asian data jointly, with the ancestries in which each signal acts.",
+        tools: ["SuSiEx", "Snakemake"], art: "Results: fine-mapping" },
+      { f: "06_coloc", t: "eQTL colocalisation", ph: 2,
+        d: "Per-gene colocalisation of each locus with 15 immune-cell and blood eQTL datasets to nominate target genes.",
+        tools: ["coloc (R)", "DICE", "GTEx", "eQTLGen"], art: "Table 3" },
+      { f: "07_sce2g_magma", t: "Single-cell enhancer–gene links", ph: 2,
+        d: "scE2G enhancer–gene links across 31 immune cell types, scanned in windows of 50–250 kb around each lead variant to find the best-supported gene and cell type.",
+        tools: ["scE2G", "Python"], art: "Figure 4" },
+      { f: "08_ancestry", t: "Global & local ancestry", ph: 3,
+        d: "Merged genotype panel, ADMIXTURE global ancestry, SHAPEIT5 phasing and RFMix local ancestry, and Tractor ancestry-aware association at each locus.",
+        tools: ["ADMIXTURE", "SHAPEIT5", "RFMix v2", "Tractor"], art: "Figure 3B–C" },
+      { f: "09_polygenic_risk_scores", t: "Polygenic risk scores", ph: 4,
+        d: "Single- and multi-ancestry polygenic scores trained without LAMR and evaluated in the held-out LAMR cohort.",
+        tools: ["PRSice-2", "PRS-CSx", "DeLong test"], art: "Figure 3D" },
+      { f: "10_heritability", t: "Heritability & genetic correlation", ph: 4,
+        d: "SNP heritability from Hispanic/Latino genotypes and from summary statistics per ancestry, and genetic correlation between cohorts.",
+        tools: ["GCTA GREML", "LDSC"], art: "Table 7" }
+    ];
+    const PH = ["#6229a0", "#7b3fbf", "#12a4a0", "#0b6e6b", "#4b1e78"];
+    const list = document.getElementById("wfList"), panel = document.getElementById("wfPanel");
+    function show(i) {
+      const s = S[i];
+      list.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+      panel.style.setProperty("--c", PH[s.ph]);
+      panel.innerHTML =
+        `<span class="wf-num">${String(i + 1).padStart(2, "0")}</span>` +
+        `<h3>${s.t}</h3><p>${s.d}</p>` +
+        `<div class="tags">${s.tools.map(x => `<span class="tag${s.ph >= 2 ? " teal" : ""}">${x}</span>`).join("")}</div>` +
+        `<p class="wf-art"><b>In the article:</b> ${s.art}</p>` +
+        `<a class="btn btn-outline btn-sm" href="${REPO + s.f}" target="_blank" rel="noopener">Open <code>${s.f}/</code> on GitHub →</a>`;
+    }
+    S.forEach((s, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button" role="tab" style="--c:${PH[s.ph]}"><span class="n">${i + 1}</span><span>${s.t}</span></button>`;
+      li.firstChild.addEventListener("click", () => show(i));
+      li.firstChild.addEventListener("mouseenter", () => show(i));
+      list.appendChild(li);
+    });
+    show(0);
+
+    document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+      const txt = document.getElementById(b.dataset.copy).textContent;
+      navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy text", 1600); });
+    }));
+
+    // decorative double helix in the hero
+    const g = document.getElementById("projHelix"), NS = "http://www.w3.org/2000/svg";
+    for (let k = 0; k < 22; k++) {
+      const y = 12 + k * 13, ph = k * 0.55, x1 = 110 + 70 * Math.sin(ph), x2 = 110 - 70 * Math.sin(ph);
+      const ln = document.createElementNS(NS, "line");
+      Object.entries({ x1, y1: y, x2, y2: y, stroke: "url(#projHx)", "stroke-width": 2, opacity: 0.25 + 0.5 * Math.abs(Math.cos(ph)) }).forEach(([a, v]) => ln.setAttribute(a, v));
+      g.appendChild(ln);
+      [[x1, "#b794e6"], [x2, "#6fd8d2"]].forEach(([cx, c]) => {
+        const ci = document.createElementNS(NS, "circle");
+        Object.entries({ cx, cy: y, r: 4.5, fill: c }).forEach(([a, v]) => ci.setAttribute(a, v));
+        g.appendChild(ci);
+      });
+    }
+  })();
+  </script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4>Nath Laboratory</h4>
+      <p>Arthritis &amp; Clinical Immunology Research Program<br>Oklahoma Medical Research Foundation<br>825 N.E. 13th Street, Oklahoma City, OK 73104</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="loci.html">Loci</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul><li><a href="https://omrf.org/scientist/swapan-k-nath-ph-d/" target="_blank" rel="noopener">OMRF profile</a></li><li><a href="https://omrf.org" target="_blank" rel="noopener">omrf.org</a></li><li><a href="https://github.com/nath-OMRF-lab" target="_blank" rel="noopener">GitHub</a></li></ul>
+    </div>
+    <div class="footer-bottom">© <span data-year>2026</span> Nath Laboratory, Oklahoma Medical Research Foundation. Figures from published articles are reproduced under CC BY 4.0 with credit to the original authors.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <div class="lb-inner">
+    <div class="lb-img"><img alt=""></div>
+    <div class="lb-cap"><b></b><small></small></div>
+    <div class="lb-nav"><button class="lb-prev">← Previous</button><span class="lb-count muted"></span><button class="lb-next">Next →</button></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
