@@ -66,12 +66,23 @@
     "home": false
   },
   {
+    "src": "assets/img/life/birthday-swapan.webp",
+    "thumb": "assets/img/life/birthday-swapan-thumb.webp",
+    "w": 768,
+    "h": 1024,
+    "title": "Happy Birthday, Swapan",
+    "caption": "Strawberries, blueberries and three candles for the PI.",
+    "tag": "Celebrations",
+    "date": "",
+    "home": true
+  },
+  {
     "src": "assets/img/life/cake-celebration.webp",
     "thumb": "assets/img/life/cake-celebration-thumb.webp",
     "w": 1024,
     "h": 768,
-    "title": "Cake with the team",
-    "caption": "The group gathered around a celebration cake in the lab.",
+    "title": "Celebrating Dr. Nath's birthday",
+    "caption": "The team gathered around the birthday cake in the lab.",
     "tag": "Celebrations",
     "date": "",
     "home": true
@@ -82,7 +93,7 @@
     "w": 768,
     "h": 1024,
     "title": "Cutting the cake",
-    "caption": "Dr. Nath does the honours.",
+    "caption": "Dr. Nath does the honours on his birthday.",
     "tag": "Celebrations",
     "date": "",
     "home": false
