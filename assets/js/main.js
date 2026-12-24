@@ -276,6 +276,139 @@
 
   /* latest publications on the home page are written into index.html by build_site_assets.py */
 
+  /* ---------- Lab life: gallery page + home slideshow (data from build_gallery.py) ---------- */
+  const lifeGrid = document.getElementById("life-grid");
+  const show = document.getElementById("life-show");
+  const polaroids = document.getElementById("polaroids");
+  if (lifeGrid || show || polaroids) {
+    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const capOf = (p) => esc(p.caption) + (p.date ? " · " + esc(p.date) : "");
+    const lbItem = (p) => ({ src: p.src, title: p.title, credit: capOf(p) });
+    fetch("assets/data/gallery.json").then((r) => r.json()).then((photos) => {
+      /* hero polaroids */
+      if (polaroids) {
+        const spots = [["2%", "2%", -7], ["52%", "0%", 5], ["27%", "24%", -2], ["4%", "42%", 4], ["54%", "40%", -5]];
+        photos.filter((p) => p.home).slice(0, spots.length).forEach((p, i) => {
+          const d = document.createElement("figure");
+          d.className = "polaroid";
+          d.style.cssText = `left:${spots[i][0]};top:${spots[i][1]};--rot:${spots[i][2]}deg;--delay:${0.15 + i * 0.15}s;z-index:${i + 1}`;
+          d.innerHTML = `<img src="${p.thumb}" alt=""><span>${esc(p.title)}</span>`;
+          polaroids.appendChild(d);
+        });
+      }
+
+      /* masonry gallery with theme filters */
+      if (lifeGrid) {
+        const filters = document.getElementById("life-filters");
+        const tags = ["All"].concat([...new Set(photos.map((p) => p.tag))]);
+        let visible = photos;
+        const cards = photos.map((p) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "ph";
+          b.setAttribute("aria-label", `${p.title}. ${p.caption}`);
+          b.innerHTML = `<img src="${p.thumb}" srcset="${p.thumb} 640w, ${p.src} 1600w" sizes="(max-width: 700px) 100vw, 380px"
+            width="${p.w}" height="${p.h}" alt="" loading="lazy"><span class="ph-tag">${esc(p.tag)}</span>
+            <span class="ph-cap"><b>${esc(p.title)}</b><small>${capOf(p)}</small></span>`;
+          b.addEventListener("click", () => openLb(visible.map(lbItem), visible.indexOf(p)));
+          lifeGrid.appendChild(b);
+          return b;
+        });
+        const io = "IntersectionObserver" in window && motionOk
+          ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px" })
+          : null;
+        cards.forEach((c, i) => { if (io) { c.style.transitionDelay = (i % 3) * 0.08 + "s"; io.observe(c); } else c.classList.add("in"); });
+        tags.forEach((t) => {
+          const n = t === "All" ? photos.length : photos.filter((p) => p.tag === t).length;
+          const b = document.createElement("button");
+          b.type = "button"; b.setAttribute("aria-pressed", t === "All");
+          b.innerHTML = `${esc(t)}<small>${n}</small>`;
+          b.addEventListener("click", () => {
+            filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+            visible = photos.filter((p) => t === "All" || p.tag === t);
+            cards.forEach((c, i) => {
+              const on = visible.includes(photos[i]);
+              c.classList.toggle("hide", !on);
+              if (on) c.classList.add("in");
+            });
+          });
+          filters.appendChild(b);
+        });
+      }
+
+      /* home slideshow */
+      if (show) {
+        const list = photos.filter((p) => p.home);
+        if (!list.length) { show.closest("section").style.display = "none"; return; }
+        const DUR = 5500;
+        show.style.setProperty("--dur", DUR + "ms");
+        const slides = list.map((p, i) => {
+          const s = document.createElement("figure");
+          s.className = "slide"; s.setAttribute("aria-hidden", "true");
+          s.innerHTML = `<img class="bg" src="${p.thumb}" alt="" ${i ? 'loading="lazy"' : ""}>
+            <img class="fg" src="${p.src}" alt="${esc(p.title)}" ${i ? 'loading="lazy"' : ""}>
+            <figcaption class="slide-cap"><b>${esc(p.title)}</b><small>${capOf(p)}</small></figcaption>`;
+          s.querySelector(".fg").addEventListener("click", () => openLb(list.map(lbItem), i));
+          s.querySelector(".fg").style.cursor = "zoom-in";
+          show.appendChild(s);
+          return s;
+        });
+        const dots = document.createElement("div"); dots.className = "show-dots";
+        const dotBtns = list.map((p, i) => {
+          const d = document.createElement("button");
+          d.type = "button"; d.setAttribute("aria-label", `Show photo ${i + 1}: ${p.title}`);
+          d.addEventListener("click", () => go(i, true));
+          dots.appendChild(d); return d;
+        });
+        const prog = document.createElement("div"); prog.className = "show-progress";
+        const mk = (cls, label, txt, dir) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "show-btn " + cls; b.setAttribute("aria-label", label); b.textContent = txt;
+          b.addEventListener("click", () => go(idx + dir, true)); return b;
+        };
+        show.append(mk("show-prev", "Previous photo", "‹", -1), mk("show-next", "Next photo", "›", 1), dots, prog);
+        let idx = 0, timer = null, paused = false;
+        function go(i, user) {
+          idx = (i + slides.length) % slides.length;
+          slides.forEach((s, j) => { s.classList.toggle("on", j === idx); s.setAttribute("aria-hidden", j !== idx); });
+          dotBtns.forEach((d, j) => d.setAttribute("aria-current", j === idx));
+          if (user || !paused) schedule();
+        }
+        function schedule() {
+          clearTimeout(timer);
+          prog.classList.remove("run"); void prog.offsetWidth;
+          if (!motionOk) return;
+          prog.classList.add("run");
+          timer = setTimeout(tick, DUR);
+        }
+        let left = DUR, started = 0;
+        function tick() { if (!paused) go(idx + 1); }
+        prog.addEventListener("animationstart", () => { started = performance.now(); left = DUR; });
+        const pause = () => { if (paused) return; paused = true; show.classList.add("paused"); clearTimeout(timer); left = Math.max(0, DUR - (performance.now() - started)); };
+        const resume = () => { if (!paused) return; paused = false; show.classList.remove("paused"); if (motionOk) { started = performance.now() - (DUR - left); timer = setTimeout(tick, left); } };
+        show.addEventListener("mouseenter", pause);
+        show.addEventListener("mouseleave", resume);
+        show.addEventListener("focusin", pause);
+        show.addEventListener("focusout", resume);
+        document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
+        show.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") go(idx + 1, true);
+          if (e.key === "ArrowLeft") go(idx - 1, true);
+        });
+        let x0 = null;
+        show.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        show.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1), true);
+        });
+        go(0);
+      }
+    }).catch(() => {
+      if (show) show.closest("section").style.display = "none";
+      if (lifeGrid) lifeGrid.innerHTML = '<p class="muted">Photos could not be loaded. If you opened this file directly, serve the folder over HTTP (e.g. <code>python -m http.server</code>).</p>';
+    });
+  }
+
   /* year in footer */
   document.querySelectorAll("[data-year]").forEach((n) => { n.textContent = new Date().getFullYear(); });
 })();

@@ -1,0 +1,123 @@
+[
+  {
+    "src": "assets/img/life/whiteboard.webp",
+    "thumb": "assets/img/life/whiteboard-thumb.webp",
+    "w": 8160,
+    "h": 6144,
+    "title": "Working it out on the whiteboard",
+    "caption": "Dr. Nath mapping MPRA, colocalization and fine-mapping counts across the lab's lupus loci.",
+    "tag": "In the lab",
+    "date": "December 2026",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/lunch-together.webp",
+    "thumb": "assets/img/life/lunch-together-thumb.webp",
+    "w": 3091,
+    "h": 2318,
+    "title": "Lunch with the team",
+    "caption": "Lab members and colleagues sharing a meal on the OMRF campus.",
+    "tag": "Celebrations",
+    "date": "Autumn 2025",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/team-dinner.webp",
+    "thumb": "assets/img/life/team-dinner-thumb.webp",
+    "w": 4032,
+    "h": 3024,
+    "title": "Team dinner",
+    "caption": "A long table, many dishes and the whole group around it.",
+    "tag": "Celebrations",
+    "date": "October 2025",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/birthday-cake.webp",
+    "thumb": "assets/img/life/birthday-cake-thumb.webp",
+    "w": 4048,
+    "h": 3036,
+    "title": "Birthday cake in the lab",
+    "caption": "Candles, berries and peace signs: a birthday celebrated between experiments.",
+    "tag": "Celebrations",
+    "date": "",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/park-barbecue.webp",
+    "thumb": "assets/img/life/park-barbecue-thumb.webp",
+    "w": 1600,
+    "h": 1204,
+    "title": "Lab barbecue in the park",
+    "caption": "The grill is on and the team is out of the lab for an afternoon.",
+    "tag": "Outdoors",
+    "date": "September 2025",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/grill-crew.webp",
+    "thumb": "assets/img/life/grill-crew-thumb.webp",
+    "w": 2048,
+    "h": 1536,
+    "title": "The grill crew",
+    "caption": "In charge of the food at the lab barbecue.",
+    "tag": "Outdoors",
+    "date": "September 2025",
+    "home": false
+  },
+  {
+    "src": "assets/img/life/barbecue-selfie.webp",
+    "thumb": "assets/img/life/barbecue-selfie-thumb.webp",
+    "w": 1200,
+    "h": 1600,
+    "title": "Under the pavilion",
+    "caption": "A selfie from the lab barbecue.",
+    "tag": "Outdoors",
+    "date": "September 2025",
+    "home": false
+  },
+  {
+    "src": "assets/img/life/camp-breakfast.webp",
+    "thumb": "assets/img/life/camp-breakfast-thumb.webp",
+    "w": 4032,
+    "h": 3024,
+    "title": "Breakfast at camp",
+    "caption": "Camp stove, granite and pine forest: a lab member on a backcountry trip.",
+    "tag": "Beyond the bench",
+    "date": "",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/camp-dinner.webp",
+    "thumb": "assets/img/life/camp-dinner-thumb.webp",
+    "w": 1200,
+    "h": 1600,
+    "title": "Dinner in the woods",
+    "caption": "Salad, rice and a warm hat at the campsite.",
+    "tag": "Beyond the bench",
+    "date": "",
+    "home": false
+  },
+  {
+    "src": "assets/img/life/rowing.webp",
+    "thumb": "assets/img/life/rowing-thumb.webp",
+    "w": 3024,
+    "h": 4032,
+    "title": "On the dock at night",
+    "caption": "Ready for an evening row on the Oklahoma River.",
+    "tag": "Beyond the bench",
+    "date": "",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/marathon-medal.webp",
+    "thumb": "assets/img/life/marathon-medal-thumb.webp",
+    "w": 1158,
+    "h": 1544,
+    "title": "Run to Remember",
+    "caption": "Medal from the Oklahoma City Memorial Marathon, April 2026.",
+    "tag": "Beyond the bench",
+    "date": "April 2026",
+    "home": false
+  }
+]
