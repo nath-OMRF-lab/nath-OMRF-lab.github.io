@@ -284,7 +284,7 @@
     const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const capOf = (p) => esc(p.caption) + (p.date ? " · " + esc(p.date) : "");
     const lbItem = (p) => ({ src: p.src, title: p.title, credit: capOf(p) });
-    fetch("assets/data/gallery.json").then((r) => r.json()).then((photos) => {
+    fetch("assets/data/gallery.json", { cache: "no-cache" }).then((r) => r.json()).then((photos) => {
       /* hero polaroids */
       if (polaroids) {
         const spots = [["2%", "2%", -7], ["52%", "0%", 5], ["27%", "24%", -2], ["4%", "42%", 4], ["54%", "40%", -5]];

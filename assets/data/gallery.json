@@ -11,6 +11,61 @@
     "home": true
   },
   {
+    "src": "assets/img/life/meeting-group.webp",
+    "thumb": "assets/img/life/meeting-group-thumb.webp",
+    "w": 1600,
+    "h": 1132,
+    "title": "The team at a scientific meeting",
+    "caption": "Name badges on: the group together at a meeting in March 2026.",
+    "tag": "Meetings",
+    "date": "March 2026",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/everest-lunch.webp",
+    "thumb": "assets/img/life/everest-lunch-thumb.webp",
+    "w": 1600,
+    "h": 1200,
+    "title": "Lunch out together",
+    "caption": "The lab after a Nepali and Indian lunch.",
+    "tag": "Celebrations",
+    "date": "June 2026",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/restaurant-table.webp",
+    "thumb": "assets/img/life/restaurant-table-thumb.webp",
+    "w": 3840,
+    "h": 5120,
+    "title": "Around the table",
+    "caption": "Plates of biryani, tandoori and curry for the whole group.",
+    "tag": "Celebrations",
+    "date": "June 2026",
+    "home": false
+  },
+  {
+    "src": "assets/img/life/pool-break.webp",
+    "thumb": "assets/img/life/pool-break-thumb.webp",
+    "w": 1205,
+    "h": 1280,
+    "title": "Lining up the break",
+    "caption": "A game of pool between sessions at the March meeting.",
+    "tag": "Meetings",
+    "date": "March 2026",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/pool-shot.webp",
+    "thumb": "assets/img/life/pool-shot-thumb.webp",
+    "w": 743,
+    "h": 1280,
+    "title": "Taking the shot",
+    "caption": "Suit, badge and cue: pool at the March meeting.",
+    "tag": "Meetings",
+    "date": "March 2026",
+    "home": false
+  },
+  {
     "src": "assets/img/life/lunch-together.webp",
     "thumb": "assets/img/life/lunch-together-thumb.webp",
     "w": 3091,
