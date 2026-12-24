@@ -66,6 +66,39 @@
     "home": false
   },
   {
+    "src": "assets/img/life/cake-celebration.webp",
+    "thumb": "assets/img/life/cake-celebration-thumb.webp",
+    "w": 1024,
+    "h": 768,
+    "title": "Cake with the team",
+    "caption": "The group gathered around a celebration cake in the lab.",
+    "tag": "Celebrations",
+    "date": "",
+    "home": true
+  },
+  {
+    "src": "assets/img/life/cake-cutting.webp",
+    "thumb": "assets/img/life/cake-cutting-thumb.webp",
+    "w": 768,
+    "h": 1024,
+    "title": "Cutting the cake",
+    "caption": "Dr. Nath does the honours.",
+    "tag": "Celebrations",
+    "date": "",
+    "home": false
+  },
+  {
+    "src": "assets/img/life/holiday-lunch.webp",
+    "thumb": "assets/img/life/holiday-lunch-thumb.webp",
+    "w": 4896,
+    "h": 3672,
+    "title": "Holiday lunch",
+    "caption": "A long table of pizza, festive sweaters and colleagues from across the program.",
+    "tag": "Celebrations",
+    "date": "",
+    "home": true
+  },
+  {
     "src": "assets/img/life/lunch-together.webp",
     "thumb": "assets/img/life/lunch-together-thumb.webp",
     "w": 3091,
